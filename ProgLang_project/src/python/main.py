@@ -1,6 +1,6 @@
 import tkinter as tk
 
-from esp32_serial import create_serial_controls
+from esp32_wifi import create_wifi_controls
 
 from speed import create_speed_control
 from brightness import create_brightness_control
@@ -44,13 +44,13 @@ brightness = create_brightness_control(window)
 
 selected_color, next_palette_color = create_color_picker(window)
 
-serial_controls = create_serial_controls(
+wifi_controls = create_wifi_controls(
     window,
     lambda: (speed.get(), brightness.get(), selected_color.get())
 )
-speed.trace_add("write", serial_controls.schedule_send)
-brightness.trace_add("write", serial_controls.schedule_send)
-selected_color.trace_add("write", serial_controls.schedule_send)
+speed.trace_add("write", wifi_controls.schedule_send)
+brightness.trace_add("write", wifi_controls.schedule_send)
+selected_color.trace_add("write", wifi_controls.schedule_send)
 
 
 # =====================================
